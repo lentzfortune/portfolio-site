@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
 import { SNSClient, PublishCommand } from "@aws-sdk/client-sns";
+import { awsCredentialsProvider } from "@vercel/oidc-aws-credentials-provider";
 
 dotenv.config({ path: "sendgrid.env" });
 
