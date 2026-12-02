@@ -37,8 +37,9 @@ app.post("/api/contact", async (req, res) => {
     .replaceAll("'", "&#039;");
 /*form data variables are: firstName, lastName, email, and message */
   try {
-    input = {
-      TopicArn: SNS_TOPICARN,
+    const input = {
+      TopicArn: process.env.SNS_TOPICARN,
+      Subeject: "New Portfolio Contact",
       Email: SENDGRID_FROM_EMAIL,
       Message: `Message from ${firstName} + "" + ${lastName} + \n Emai: ${email} \n message`
     };
