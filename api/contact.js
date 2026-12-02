@@ -5,7 +5,10 @@ import { SNSClient, PublishCommand } from "@aws-sdk/client-sns";
 dotenv.config({ path: "sendgrid.env" });
 
 const config = {
-  region: process.env.AWS_REGION
+  region: process.env.AWS_REGION,
+  credentials: awsCredentialsProvider({
+    roleArn: process.env.AWS_ROLE_ARN
+  })
 };
 
 const client = new SNSClient(config);
