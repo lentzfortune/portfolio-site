@@ -1,12 +1,13 @@
 import dotenv from "dotenv";
 import express from "express";
-import { SNSClient, PublishCommand } from "@aws-sdk/client-sns"; 
+import { SNSClient, PublishCommand } from "@aws-sdk/client-sns";
 
 dotenv.config({ path: "sendgrid.env" });
 
 const config = {
   region: process.env.AWS_REGION
 };
+
 const client = new SNSClient(config);
 
 const app = express();
@@ -18,39 +19,47 @@ app.post("/api/contact", async (req, res) => {
   const { firstName, lastName, email, message } = req.body;
 
   if (![firstName, lastName, email, message].every(
-    (value) => typeof value === "string" && value.trim(),
+    (value) => typeof value === "string" && value.trim()
   )) {
-    return res.status(400).json({ message: "Please complete every field." });
+    return res.status(400).json({
+      message: "Please complete every field."
+    });
   }
 
   if (!emailPattern.test(email)) {
-    return res.status(400).json({ message: "Please enter a valid email address." });
+    return res.status(400).json({
+      message: "Please enter a valid email address."
+    });
   }
 
-  
-
-  const escapeHtml = (value) => value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-/*form data variables are: firstName, lastName, email, and message */
   try {
+    if (!process.env.SNS_TOPIC_ARN) {
+      throw new Error("SNS_TOPIC_ARN is not configured");
+    }
+
     const input = {
-      TopicArn: process.env.SNS_TOPICARN,
-      Subeject: "New Portfolio Contact",
-      Email: SENDGRID_FROM_EMAIL,
-      Message: `Message from ${firstName} + "" + ${lastName} + \n Emai: ${email} \n message`
+      TopicArn: process.env.SNS_TOPIC_ARN,
+      Subject: "New Portfolio Contact",
+      Message: `Message from ${firstName} ${lastName}
+Email: ${email}
+Message: ${message}`
     };
+
     const command = new PublishCommand(input);
     const response = await client.send(command);
-  
 
-    return res.json({ message: "Message sent successfully." });
+    console.log("SNS Message ID:", response.MessageId);
+
+    return res.json({
+      message: "Message sent successfully."
+    });
+
   } catch (error) {
-    console.error("SendGrid error:", error.response?.body || error.message);
-    return res.status(500).json({ message: "Unable to send message right now." });
+    console.error("AWS SNS error:", error);
+
+    return res.status(500).json({
+      message: "Unable to send message right now."
+    });
   }
 });
 
