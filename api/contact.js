@@ -43,10 +43,9 @@ app.post("/api/contact", async (req, res) => {
 
     const input = {
       TopicArn: process.env.SNS_TOPIC_ARN,
-      Subject: "New Portfolio Contact",
-      Message: `Message from ${firstName} ${lastName}
-Email: ${email}
-Message: ${message}`
+  
+      Message: `Message from ${firstName} ${lastName}Email: ${email}
+    Message: ${message}`
     };
 
     const command = new PublishCommand(input);

@@ -41,13 +41,28 @@ export default function App() {
             <img src={picture} alt="picture of Lentz" id="lentz" />
           </div>
 
-          <div>
-            <p id="about">
-              My name is Lentz Fortune. I'm a Software Engineer and recent Florida Gulf Coast University
-              (FGCU) graduate with a passion for building web-based solutions.
-              I currently work as an Information Technolgy Associate, where I solve technical problems for customers.
-              I provide website development and maintenance, WordPress updates, database management, SQL query optimization, and 
-              ongoing technical support. Whether you're starting a new project or improving an existing one, I'm here to help bring your ideas to life.
+          <div id="about">
+            <p>My name is Lentz Fortune. I graduated from Florida Gulf Coast University (FGCU) in 2026 with a degree in Software Engineering.</p>
+            <p>
+              Throughout my time at FGCU, I worked as a Help Desk Support Associate, where I assisted students,
+              faculty, and staff with troubleshooting their devices, configuring Duo Mobile (a two-factor
+              authentication system), and answering general technical questions. At the Help Desk, I gained
+              experience with ticketing systems, Active Directory, SCCM, and Dell products while developing my
+              troubleshooting, communication, and customer service skills.
+            </p>
+            <p>
+              Currently, I am continuing my journey in IT as a Universal Agent at Everforth Apex Systems. My goal
+              is to transition into a more technical position where I can apply the skills I've gained throughout
+              my studies at FGCU. I'm comfortable working with JavaScript, SQL, PostgreSQL, RESTful APIs, and
+              database driven applications. I recently got my AWS Cloud Practitioner Certification to demonstrate
+              familiarity with the cloud.
+            </p>
+            <p>
+              Outside of work, I enjoy developing personal projects and exploring new technologies to expand my
+              technical skill set. I am particularly interested in opportunities within software engineering,
+              cloud engineering, systems administration, and application support. If any of my skills align with
+              your needs feel free to reach out at <a href="mailto:lentzfortune424@gmail.com">lentzfortune424@gmail.com</a>{" "}
+              or fill out the form below.
             </p>
           </div>
         </section>
